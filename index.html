@@ -42,7 +42,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;0,500;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -329,9 +329,10 @@
     .cassette-svg { display: block; width: 100%; height: auto; }
     .cassette-handwriting {
       font-family: 'Caveat', cursive;
-      font-weight: 600;
-      font-size: 38px;
-      fill: #1a3a6b;
+      font-weight: 400;
+      font-size: 42px;
+      fill: #24408e; /* синяя шариковая ручка */
+      opacity: 0.9;
     }
     .cassette-logo {
       font-family: Arial, Helvetica, sans-serif;
@@ -738,7 +739,7 @@
           <g transform="rotate(-0.6 320 64)">
             <rect x="62" y="38" width="516" height="50" rx="2" fill="url(#paper)"/>
             <line x1="72" y1="78" x2="568" y2="78" stroke="#7aa0c8" stroke-opacity="0.35" stroke-width="1"/>
-            <text id="track-title" x="80" y="73" class="cassette-handwriting">Invisible Suit</text>
+            <text x="84" y="75" class="cassette-handwriting" transform="rotate(-1.5 84 75)">Big Mage</text>
           </g>
 
           <!-- Серебристая полоса -->
@@ -892,7 +893,6 @@
   const $ = id => document.getElementById(id);
   const spools = [$('spool1'), $('spool2')];
   const recLed = $('recLed'), playLed = $('playLed');
-  const titleDisplay = $('track-title');
   const progress = $('progress'), volume = $('volume');
   const timeCurrent = $('timeCurrent'), timeTotal = $('timeTotal');
   const tracklist = $('tracklist');
@@ -975,7 +975,6 @@
   function load(i) {
     current = (i + tracks.length) % tracks.length;
     audio.src = encodeURIComponent(tracks[current].file);
-    titleDisplay.textContent = tracks[current].title;
     trackButtons.forEach((b, k) => b.setAttribute('aria-current', k === current ? 'true' : 'false'));
     progress.value = 0; setFill(progress);
     setReels(0);
@@ -984,7 +983,7 @@
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: tracks[current].title,
-        artist: 'HUM — Demo Cassette',
+        artist: 'Big Mage',
         album: 'HUM by Anton Hatter',
         artwork: [{ src: 'cover.jpg', sizes: '840x1260', type: 'image/jpeg' }]
       });
