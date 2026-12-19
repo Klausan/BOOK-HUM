@@ -4,6 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HUM — A Novel by Anton Hatter</title>
+  <meta name="description" content="HUM, a novel by Anton Hatter. Sixteen-year-old Miles Keller writes a program that knows which songs the brain can't let go of. Read the synopsis and listen to the demo cassette.">
+  <link rel="canonical" href="https://listentohum.com/">
+  <meta name="theme-color" content="#0d0d0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0f'/%3E%3Cpath d='M10 32h8l4-12 6 24 6-18 4 10 4-4h12' fill='none' stroke='%23e6f0ff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="cover.jpg">
+
+  <!-- Превью ссылки в соцсетях и мессенджерах -->
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="HUM">
+  <meta property="og:title" content="HUM — A Novel by Anton Hatter">
+  <meta property="og:description" content="He wrote a program that knows which songs you can't forget. A month later the whole school was singing.">
+  <meta property="og:url" content="https://listentohum.com/">
+  <meta property="og:image" content="https://listentohum.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cover of HUM by Anton Hatter">
+  <meta property="book:author" content="Anton Hatter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HUM — A Novel by Anton Hatter">
+  <meta name="twitter:description" content="He wrote a program that knows which songs you can't forget. A month later the whole school was singing.">
+  <meta name="twitter:image" content="https://listentohum.com/og-image.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "HUM",
+    "author": { "@type": "Person", "name": "Anton Hatter" },
+    "genre": "Novel",
+    "inLanguage": "en",
+    "image": "https://listentohum.com/cover.jpg",
+    "url": "https://listentohum.com/",
+    "description": "Santa Sirena, California. Sixteen-year-old Miles Keller writes a program called HUM that works out why the brain asks for one song again and deletes another like a mistake."
+  }
+  </script>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +74,21 @@
       background-image: 
         radial-gradient(circle at 50% 20%, rgba(50, 55, 75, 0.4) 0%, transparent 60%),
         radial-gradient(circle at 80% 80%, rgba(20, 20, 25, 0.8) 0%, transparent 50%);
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #10b981;
+      outline-offset: 3px;
     }
 
     .container {
@@ -129,6 +179,8 @@
     /* Характеристики книги */
     .book-meta-pills {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
       margin-top: 35px;
       font-size: 11px;
@@ -148,6 +200,7 @@
     /* Кнопки покупки */
     .buy-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 15px;
       margin-top: 20px;
       width: 100%;
@@ -200,7 +253,7 @@
       margin-bottom: -20px;
     }
 
-    .audio-section-title h3 {
+    .audio-section-title h2 {
       font-family: 'Syne', sans-serif;
       font-size: 11px;
       letter-spacing: 2.5px;
@@ -397,7 +450,7 @@
       100% { transform: rotate(360deg); }
     }
 
-    .maxell-logo-center {
+    .brand-logo-center {
       position: absolute;
       bottom: 2px;
       left: 50%;
@@ -481,6 +534,108 @@
       box-shadow: 0 1px 0 #111113, inset 0 2px 4px rgba(0,0,0,0.8);
     }
 
+    /* Прогресс, время и громкость */
+    .deck-status {
+      width: 280px;
+      max-width: 75vw;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', Arial, sans-serif;
+      font-size: 10px;
+      color: #777;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-row .time { min-width: 32px; }
+    .status-row .time:last-child { text-align: right; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to right, #10b981 var(--fill, 0%), #2e2e35 var(--fill, 0%));
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #e4e4e7;
+      border: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #e4e4e7;
+      border: none;
+    }
+
+    .vol-icon { width: 14px; height: 14px; fill: #777; flex-shrink: 0; }
+
+    /* Список песен */
+    .tracklist {
+      list-style: none;
+      width: 280px;
+      max-width: 75vw;
+      margin-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 8px;
+      counter-reset: track;
+    }
+
+    .tracklist button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: #9a9aa3;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14px;
+      text-align: left;
+      padding: 7px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tracklist button:hover { background: rgba(255,255,255,0.04); color: #e4e4e7; }
+    .tracklist button::before {
+      counter-increment: track;
+      content: counter(track, decimal-leading-zero);
+      font-family: 'Syne', Arial, sans-serif;
+      font-size: 10px;
+      color: #555;
+      min-width: 18px;
+    }
+    .tracklist button[aria-current="true"] { color: #fff; }
+    .tracklist button[aria-current="true"]::before { color: #10b981; }
+
+    .eq {
+      margin-left: auto;
+      display: none;
+      gap: 2px;
+      align-items: flex-end;
+      height: 10px;
+    }
+    .eq i { width: 2px; background: #10b981; animation: eq 0.9s ease-in-out infinite; }
+    .eq i:nth-child(2) { animation-delay: -0.3s; }
+    .eq i:nth-child(3) { animation-delay: -0.6s; }
+    @keyframes eq { 0%,100% { height: 3px; } 50% { height: 10px; } }
+    .tracklist button[aria-current="true"] .eq { display: flex; }
+    .tracklist:not(.is-playing) .eq i { animation-play-state: paused; }
+
     /* Аннотация романа */
     .synopsis {
       max-width: 620px;
@@ -521,19 +676,99 @@
       color: #fff;
       border-bottom: 1px solid rgba(255,255,255,0.3);
     }
+
+    /* Где купить */
+    .order {
+      width: 100%;
+      max-width: 620px;
+      text-align: center;
+      background: linear-gradient(145deg, #18181c 0%, #111114 100%);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 40px 28px;
+      scroll-margin-top: 30px;
+    }
+    .order h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .order p {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .store-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .store-links:empty { display: none; }
+    .coming-soon {
+      display: inline-block;
+      margin-top: 22px;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #10b981;
+    }
+    .synopsis { scroll-margin-top: 30px; }
+
+    /* Подвал */
+    .site-footer {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 20px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .site-footer a { color: #777; text-decoration: none; }
+    .site-footer a:hover { color: #e4e4e7; }
+
+    @media (max-width: 480px) {
+      body { padding: 40px 16px 70px; }
+      .synopsis { font-size: 17px; }
+      .book-meta-pills { gap: 8px; letter-spacing: 0.5px; }
+      .book-meta-pills span { padding: 6px 10px; }
+      .btn-primary, .btn-secondary { padding: 13px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .spin, .eq i { animation: none !important; }
+      .btn-primary:hover, .btn-secondary:hover { transform: none; }
+    }
   </style>
 </head>
-<body>
+<body id="top">
 
-  <div class="container">
-    
+  <main class="container">
+    <h1 class="visually-hidden">HUM — a novel by Anton Hatter</h1>
+
     <!-- Бейдж над книгой -->
     <div class="book-badge">A New Novel</div>
 
     <!-- ПРЯМАЯ КНИГА -->
     <div class="book-wrapper">
       <div class="book-photo-card">
-        <img class="book-cover" src="cover.jpg" alt="HUM Book Cover">
+        <img class="book-cover" src="cover.jpg" width="840" height="1260" alt="Cover of HUM by Anton Hatter: a garage band setup glowing with the word HUM, palm trees and a California sunset">
       </div>
       
       <div class="book-meta-pills">
@@ -550,11 +785,11 @@
 
     <!-- Заголовок к кассете -->
     <div class="audio-section-title">
-      <h3>Listen to the Demo Cassette (Story Artifact)</h3>
+      <h2 >Listen to the Demo Cassette (Story Artifact)</h2>
     </div>
 
     <!-- Интерактивный кассетник -->
-    <div class="recorder-unit" id="recorderUnit">
+    <section class="recorder-unit" id="recorderUnit" aria-label="Demo cassette player">
       <div class="deck-top-bar">
         <span class="brand-mark">HIGH DENSITY SYSTEM</span>
         <div class="led-indicators">
@@ -563,14 +798,14 @@
         </div>
       </div>
 
-      <div class="cassette">
+      <div class="cassette" aria-hidden="true">
         <div class="screw screw-tl"></div>
         <div class="screw screw-tr"></div>
         <div class="screw screw-bl"></div>
         <div class="screw screw-br"></div>
 
         <div class="label-strip">
-      <span class="handwritten-text" id="track-title">Invisible Suit</span>
+          <span class="handwritten-text" id="track-title">Invisible Suit</span>
         </div>
 
         <div class="cassette-body">
@@ -583,14 +818,14 @@
             <div class="spool" id="spool2"><div class="spool-inner"></div></div>
           </div>
 
-          <div class="maxell-logo-center">maxell</div>
+          <div class="brand-logo-center">maxell</div>
         </div>
 
         <div class="cassette-bottom-trap"></div>
       </div>
 
       <div class="tape-deck-panel">
-        <div class="labels-row">
+        <div class="labels-row" aria-hidden="true">
           <span>REC</span>
           <span>REW</span>
           <span>PLAY</span>
@@ -599,15 +834,29 @@
           <span>EJECT</span>
         </div>
         <div class="buttons-row">
-          <button class="mech-btn record-btn" onclick="pressKey(this, 'rec')"></button>
-          <button class="mech-btn" onclick="pressKey(this, 'rew')"></button>
-          <button class="mech-btn" onclick="pressKey(this, 'play')"></button>
-          <button class="mech-btn" onclick="pressKey(this, 'ff')"></button>
-          <button class="mech-btn" onclick="pressKey(this, 'stop')"></button>
-          <button class="mech-btn" onclick="pressKey(this, 'eject')"></button>
+          <button class="mech-btn record-btn" data-action="rec" aria-label="Record"></button>
+          <button class="mech-btn" data-action="rew" aria-label="Previous track"></button>
+          <button class="mech-btn" data-action="play" aria-label="Play / Pause"></button>
+          <button class="mech-btn" data-action="ff" aria-label="Next track"></button>
+          <button class="mech-btn" data-action="stop" aria-label="Stop"></button>
+          <button class="mech-btn" data-action="eject" aria-label="Eject"></button>
         </div>
       </div>
-    </div>
+
+      <div class="deck-status">
+        <div class="status-row">
+          <span class="time" id="timeCurrent">0:00</span>
+          <input type="range" id="progress" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <span class="time" id="timeTotal">0:00</span>
+        </div>
+        <div class="status-row">
+          <svg class="vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+          <input type="range" id="volume" min="0" max="100" value="80" step="1" aria-label="Volume">
+        </div>
+      </div>
+
+      <ol class="tracklist" id="tracklist" aria-label="Tracks"></ol>
+    </section>
 
     <!-- Аннотация -->
     <article class="synopsis" id="synopsis">
@@ -620,107 +869,203 @@
       <p>Bob said it sounded like cheating. All Miles heard was that it worked.</p>
     </article>
 
-  </div>
+    <!-- Где купить -->
+    <section class="order" id="order">
+      <h2>Order the Book</h2>
+      <p>HUM is coming in hardcover, e-book and audiobook.</p>
+      <!-- Сюда добавить ссылки на магазины, например:
+           <a href="https://..." class="btn-primary" target="_blank" rel="noopener">Amazon</a> -->
+      <div class="store-links"></div>
+      <span class="coming-soon">Coming Soon</span>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; <span id="year">2026</span> Anton Hatter</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
 
   <script>
-  const spool1 = document.getElementById('spool1');
-  const spool2 = document.getElementById('spool2');
-  const recLed = document.getElementById('recLed');
-  const playLed = document.getElementById('playLed');
+  const tracks = [
+    { file: "Invisible Suit.mp3",       title: "Invisible Suit" },
+    { file: "Never Mine.mp3",           title: "Never Mine" },
+    { file: "Sand Across the Seat.mp3", title: "Sand Across the Seat" },
+    { file: "Second Ahead.mp3",         title: "Second Ahead" },
+    { file: "The Light Was You.mp3",    title: "The Light Was You" },
+    { file: "Three Birds.mp3",          title: "Three Birds" },
+    { file: "Zero Views.mp3",           title: "Zero Views" },
+    { file: "Little Princess.mp3",      title: "Little Princess" },
+    { file: "Boba Tea.mp3",             title: "Boba Tea" }
+  ];
 
-  // Создаем аудио-элемент
+  const $ = id => document.getElementById(id);
+  const spools = [$('spool1'), $('spool2')];
+  const recLed = $('recLed'), playLed = $('playLed');
+  const titleDisplay = $('track-title');
+  const progress = $('progress'), volume = $('volume');
+  const timeCurrent = $('timeCurrent'), timeTotal = $('timeTotal');
+  const tracklist = $('tracklist');
+  const buttons = document.querySelectorAll('.mech-btn');
+  const btn = action => document.querySelector('.mech-btn[data-action="' + action + '"]');
+
   const audio = new Audio();
+  audio.preload = 'metadata';
+  let current = 0;
+  let recording = false;
+  let seeking = false;
 
-  // Список 9 чистых файлов
-  const playlist = [
-    "Invisible Suit.mp3",
-    "Never Mine.mp3",
-    "Sand Across the Seat.mp3",
-    "Second Ahead.mp3",
-    "The Light Was You.mp3",
-    "Three Birds.mp3",
-    "Zero Views.mp3",
-    "Little Princess.mp3",
-    "Boba Tea.mp3"
-  ];
+  $('year').textContent = new Date().getFullYear();
 
-  // Названия песен для наклейки
-  const trackTitles = [
-    "Invisible Suit",
-    "Never Mine",
-    "Sand Across the Seat",
-    "Second Ahead",
-    "The Light Was You",
-    "Three Birds",
-    "Zero Views",
-    "Little Princess",
-    "Boba Tea"
-  ];
-
-  let currentTrackIndex = 0;
-  const titleDisplay = document.getElementById('track-title');
-
-  function loadTrack(index) {
-    audio.src = encodeURIComponent(playlist[index]);
-    if (titleDisplay) {
-      titleDisplay.textContent = trackTitles[index];
-    }
-  }
-
-  // Загружаем первый трек
-  loadTrack(currentTrackIndex);
-
-  function pressKey(btn, action) {
-    document.querySelectorAll('.mech-btn').forEach(b => b.classList.remove('pressed'));
-    recLed.classList.remove('active-rec');
-    playLed.classList.remove('active-play');
-
-    if (action === 'stop' || action === 'eject') {
-      spool1.classList.remove('spin');
-      spool2.classList.remove('spin');
-      audio.pause();
-      if (action === 'stop') {
-        audio.currentTime = 0;
-      }
-      return;
-    }
-
-    btn.classList.add('pressed');
-
-    if (action === 'rec') recLed.classList.add('active-rec');
-
-    if (action === 'play' || action === 'rew' || action === 'ff') {
-      spool1.classList.add('spin');
-      spool2.classList.add('spin');
-
-      if (action === 'play') {
-        playLed.classList.add('active-play');
-        audio.play();
-      } else if (action === 'ff') {
-        audio.pause();
-        currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-        loadTrack(currentTrackIndex);
-      } else if (action === 'rew') {
-        audio.pause();
-        currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
-        loadTrack(currentTrackIndex);
-      }
-    }
-
-    if (action === 'ff' || action === 'rew') {
-      spool1.style.animationDuration = '0.35s';
-      spool2.style.animationDuration = '0.35s';
-    } else {
-      spool1.style.animationDuration = '1.8s';
-      spool2.style.animationDuration = '1.8s';
-    }
-  }
-  // Автоматический переход к следующему треку
-  audio.addEventListener('ended', () => {
-    currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-    loadTrack(currentTrackIndex);
-    audio.play();
+  // ---- Список песен ----
+  tracks.forEach((t, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+    b.firstChild.textContent = t.title;
+    b.addEventListener('click', () => {
+      if (i === current && !audio.paused) { pause(); return; }
+      load(i);
+      play();
+    });
+    li.appendChild(b);
+    tracklist.appendChild(li);
   });
+  const trackButtons = tracklist.querySelectorAll('button');
+
+  // ---- Вспомогательные ----
+  const fmt = sec => {
+    if (!isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  };
+  const setFill = el => el.style.setProperty('--fill', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+
+  function setSpin(on, fast) {
+    spools.forEach(sp => {
+      sp.classList.toggle('spin', on);
+      sp.style.animationDuration = fast ? '0.35s' : '1.8s';
+    });
+  }
+
+  function setPressed(action) {
+    buttons.forEach(b => b.classList.remove('pressed'));
+    if (action) btn(action).classList.add('pressed');
+  }
+
+  function updateUI() {
+    const playing = !audio.paused;
+    playLed.classList.toggle('active-play', playing);
+    recLed.classList.toggle('active-rec', recording && playing);
+    tracklist.classList.toggle('is-playing', playing);
+    setPressed(playing ? 'play' : null);
+    setSpin(playing, false);
+  }
+
+  function load(i) {
+    current = (i + tracks.length) % tracks.length;
+    audio.src = encodeURIComponent(tracks[current].file);
+    titleDisplay.textContent = tracks[current].title;
+    trackButtons.forEach((b, k) => b.setAttribute('aria-current', k === current ? 'true' : 'false'));
+    progress.value = 0; setFill(progress);
+    timeCurrent.textContent = '0:00';
+    timeTotal.textContent = '0:00';
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: tracks[current].title,
+        artist: 'HUM — Demo Cassette',
+        album: 'HUM by Anton Hatter',
+        artwork: [{ src: 'cover.jpg', sizes: '840x1260', type: 'image/jpeg' }]
+      });
+    }
+  }
+
+  function play() {
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => updateUI());
+  }
+  function pause() { audio.pause(); }
+
+  // Короткая «перемотка» кассеты: быстро крутим катушки и переключаем песню
+  function skip(dir) {
+    const wasPlaying = !audio.paused;
+    audio.pause();
+    setPressed(dir > 0 ? 'ff' : 'rew');
+    setSpin(true, true);
+    setTimeout(() => {
+      load(current + dir);
+      if (wasPlaying) play(); else updateUI();
+    }, 450);
+  }
+
+  // ---- Клавиши магнитофона ----
+  function pressKey(action) {
+    switch (action) {
+      case 'play':
+        audio.paused ? play() : pause();
+        break;
+      case 'ff':  skip(1);  break;
+      case 'rew': skip(-1); break;
+      case 'stop':
+        pause();
+        audio.currentTime = 0;
+        recording = false;
+        updateUI();
+        break;
+      case 'eject':
+        pause();
+        recording = false;
+        audio.currentTime = 0;
+        updateUI();
+        break;
+      case 'rec':
+        recording = !recording;
+        if (recording && audio.paused) play();
+        updateUI();
+        if (recording) btn('rec').classList.add('pressed');
+        break;
+    }
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => pressKey(b.dataset.action)));
+
+  // ---- События аудио ----
+  audio.addEventListener('play', updateUI);
+  audio.addEventListener('pause', updateUI);
+  audio.addEventListener('loadedmetadata', () => { timeTotal.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', () => {
+    if (seeking || !audio.duration) return;
+    progress.value = audio.currentTime / audio.duration * 1000;
+    setFill(progress);
+    timeCurrent.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended', () => { load(current + 1); play(); });
+
+  // ---- Перемотка и громкость ----
+  progress.addEventListener('input', () => {
+    seeking = true;
+    setFill(progress);
+    if (audio.duration) timeCurrent.textContent = fmt(progress.value / 1000 * audio.duration);
+  });
+  progress.addEventListener('change', () => {
+    if (audio.duration) audio.currentTime = progress.value / 1000 * audio.duration;
+    seeking = false;
+  });
+
+  audio.volume = volume.value / 100;
+  setFill(volume);
+  volume.addEventListener('input', () => { audio.volume = volume.value / 100; setFill(volume); });
+
+  // ---- Кнопки на экране блокировки / наушниках ----
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.setActionHandler('play', play);
+    navigator.mediaSession.setActionHandler('pause', pause);
+    navigator.mediaSession.setActionHandler('nexttrack', () => skip(1));
+    navigator.mediaSession.setActionHandler('previoustrack', () => skip(-1));
+  }
+
+  load(0);
 </script>
 
 </body>
