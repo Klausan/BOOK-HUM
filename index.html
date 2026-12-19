@@ -352,6 +352,11 @@
     .cassette-small { font-family: Arial, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; }
     .cassette-side { font-family: Arial, sans-serif; font-weight: 700; font-size: 26px; fill: #26262a; }
     .reel-hub { transform-box: fill-box; transform-origin: center; }
+    .spin { animation: rotate-spool 1.8s linear infinite; }
+    @keyframes rotate-spool {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
 
     /* Клавиши магнитофона */
     .tape-deck-panel {
@@ -977,17 +982,13 @@
   }
   function pause() { audio.pause(); }
 
-  // Короткая «перемотка» кассеты: быстро крутим катушки и переключаем песню
+  // FF / REW переключают песню; если музыка играла, следующая сразу начинает играть
   function skip(dir) {
     const wasPlaying = !audio.paused;
-    audio.pause();
-    setPressed(dir > 0 ? 'ff' : 'rew');
-    setSpin(true, true);
-    setTimeout(() => {
-      load(current + dir);
-      if (wasPlaying) play(); else updateUI();
-    }, 450);
+    load(current + dir);
+    if (wasPlaying) play(); else updateUI();
   }
+
 
   // ---- Клавиши магнитофона ----
   function pressKey(action) {
