@@ -403,12 +403,13 @@
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
     }
 
-    .mech-btn.pause-btn::after {
-      width: 10px;
-      height: 12px;
-      border-radius: 0;
-      box-shadow: none;
-      background: linear-gradient(90deg, #c9c9cf 0 35%, transparent 35% 65%, #c9c9cf 65% 100%);
+    /* Значки на клавишах, как на кассетных магнитофонах */
+    .mech-btn.has-icon::after { display: none; }
+    .mech-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: #c9c9cf;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,0.6));
     }
 
     .mech-btn.record-btn::after {
@@ -824,11 +825,11 @@
         </div>
         <div class="buttons-row">
           <button class="mech-btn record-btn" data-action="rec" aria-label="Record"></button>
-          <button class="mech-btn" data-action="rew" aria-label="Previous track"></button>
-          <button class="mech-btn" data-action="play" aria-label="Play / Pause"></button>
-          <button class="mech-btn" data-action="ff" aria-label="Next track"></button>
-          <button class="mech-btn" data-action="stop" aria-label="Stop"></button>
-          <button class="mech-btn pause-btn" data-action="pause" aria-label="Pause"></button>
+          <button class="mech-btn has-icon" data-action="rew" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 3 12l9 6zM21 6l-9 6 9 6z"/></svg></button>
+          <button class="mech-btn has-icon" data-action="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l13 7-13 7z"/></svg></button>
+          <button class="mech-btn has-icon" data-action="ff" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9 6-9 6zM12 6l9 6-9 6z"/></svg></button>
+          <button class="mech-btn has-icon" data-action="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+          <button class="mech-btn has-icon" data-action="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="0.5"/><rect x="14" y="5" width="4" height="14" rx="0.5"/></svg></button>
         </div>
       </div>
 
