@@ -351,12 +351,6 @@
     .cassette-90 { font-family: Arial, sans-serif; font-weight: 700; font-size: 27px; fill: #3d9ad9; }
     .cassette-small { font-family: Arial, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; }
     .cassette-side { font-family: Arial, sans-serif; font-weight: 700; font-size: 26px; fill: #26262a; }
-    .reel-hub { transform-box: fill-box; transform-origin: center; }
-    .spin { animation: rotate-spool 1.8s linear infinite; }
-    @keyframes rotate-spool {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
 
     /* Клавиши магнитофона */
     .tape-deck-panel {
@@ -936,11 +930,23 @@
   };
   const setFill = el => el.style.setProperty('--fill', (el.value - el.min) / (el.max - el.min) * 100 + '%');
 
-  function setSpin(on, fast) {
-    spools.forEach(sp => {
-      sp.classList.toggle('spin', on);
-      sp.style.animationDuration = fast ? '0.35s' : '1.8s';
-    });
+  // Катушки крутятся против часовой стрелки, обе с одним и тем же углом,
+  // поэтому всегда синхронно
+  const hubCenters = [[187, 184], [453, 184]];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let spinning = false, angle = 0, lastT = 0;
+  function spinFrame(t) {
+    if (!spinning) return;
+    if (lastT) angle = (angle - (t - lastT) * 0.2) % 360; // 200° в секунду
+    lastT = t;
+    spools.forEach((sp, k) => sp.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' ' + hubCenters[k][0] + ' ' + hubCenters[k][1] + ')'));
+    requestAnimationFrame(spinFrame);
+  }
+  function setSpin(on) {
+    if (reduceMotion) on = false;
+    if (on === spinning) return;
+    spinning = on;
+    if (on) { lastT = 0; requestAnimationFrame(spinFrame); }
   }
 
   function setPressed(action) {
@@ -954,7 +960,7 @@
     recLed.classList.toggle('active-rec', recording && playing);
     tracklist.classList.toggle('is-playing', playing);
     setPressed(playing ? 'play' : null);
-    setSpin(playing, false);
+    setSpin(playing);
   }
 
   function load(i) {
