@@ -470,7 +470,72 @@
       border: none;
     }
 
-    .vol-icon { width: 14px; height: 14px; fill: #777; flex-shrink: 0; }
+    /* Ручка громкости, как на усилителе */
+    .knob-row {
+      align-self: flex-end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin-top: 4px;
+    }
+    .knob-dial { position: relative; width: 96px; height: 96px; }
+    .knob-scale { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .knob-num { font-family: 'Syne', Arial, sans-serif; font-size: 8px; fill: #6b6b73; }
+    .knob-label {
+      font-family: 'Syne', Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #777;
+    }
+    .knob {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 62px; height: 62px;
+      margin: -31px 0 0 -31px;
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+      --angle: 81deg;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.7));
+    }
+    .knob:active { cursor: grabbing; }
+    /* Чёрная рифлёная юбка */
+    .knob-skirt {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 58%, rgba(0,0,0,0.55) 100%),
+        repeating-conic-gradient(from var(--angle), #121214 0deg 7deg, #2e2e33 8deg 9deg, #121214 10deg 15deg);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.12), 0 0 0 1px #050505;
+    }
+    /* Шлифованная алюминиевая крышка (блики не крутятся, как от лампы) */
+    .knob-cap {
+      position: absolute; inset: 11px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, rgba(255,255,255,0.06) 0 1px, rgba(0,0,0,0.05) 1px 2px),
+        conic-gradient(from 20deg, #e9e9e9, #9a9a9a 25%, #dcdcdc 45%, #8e8e8e 70%, #f2f2f2 90%, #e9e9e9);
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255,255,255,0.65),
+        inset 0 -2px 3px rgba(0,0,0,0.35),
+        0 0 0 1.5px #c9c9c9,
+        0 2px 2px rgba(0,0,0,0.6);
+    }
+    .knob-pointer {
+      position: absolute; inset: 11px;
+      transform: rotate(var(--angle));
+    }
+    .knob-pointer i {
+      position: absolute;
+      left: 50%; top: 4px;
+      width: 2.5px; height: 14px;
+      margin-left: -1.25px;
+      border-radius: 1px;
+      background: #111;
+    }
+    .knob:focus-visible { outline: 2px solid #ff9f45; outline-offset: 6px; }
 
     /* Список песен */
     .tracklist {
@@ -849,9 +914,21 @@
           <input type="range" id="progress" min="0" max="1000" value="0" step="1" aria-label="Seek">
           <span class="time" id="timeTotal">0:00</span>
         </div>
-        <div class="status-row">
-          <svg class="vol-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
-          <input type="range" id="volume" min="0" max="100" value="80" step="1" aria-label="Volume">
+        <div class="knob-row">
+          <div class="knob-dial">
+            <svg class="knob-scale" viewBox="0 0 100 100" aria-hidden="true">
+              <g stroke="#6b6b73" stroke-width="1.6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="14" transform="rotate(-135 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(-108 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(-81 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(-54 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(-27 50 50)"/><line x1="50" y1="6" x2="50" y2="14" transform="rotate(0 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(27 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(54 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(81 50 50)"/><line x1="50" y1="6" x2="50" y2="12" transform="rotate(108 50 50)"/><line x1="50" y1="6" x2="50" y2="14" transform="rotate(135 50 50)"/></g>
+              <text x="17" y="96" class="knob-num">0</text>
+              <text x="77" y="96" class="knob-num">10</text>
+            </svg>
+            <div class="knob" id="volume" role="slider" tabindex="0" aria-label="Volume"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+              <div class="knob-skirt"></div>
+              <div class="knob-cap"></div>
+              <div class="knob-pointer"><i></i></div>
+            </div>
+          </div>
+          <span class="knob-label">VOLUME</span>
         </div>
       </div>
 
@@ -1082,14 +1159,44 @@
     actx.createMediaElementSource(audio).connect(gainNode).connect(actx.destination);
     applyVolume();
   }
+  // Ручка громкости: 0…100, поворот от −135° до +135°
+  let volValue = 80;
   function applyVolume() {
-    const v = Math.pow(volume.value / 100, 2); // плавнее на слух
+    const v = Math.pow(volValue / 100, 2); // плавнее на слух
     if (gainNode) gainNode.gain.value = v;
     else audio.volume = v;
-    setFill(volume);
+    volume.style.setProperty('--angle', (-135 + volValue * 2.7) + 'deg');
+    volume.setAttribute('aria-valuenow', Math.round(volValue));
+  }
+  function setVolume(val) {
+    volValue = Math.max(0, Math.min(100, val));
+    applyVolume();
   }
   applyVolume();
-  volume.addEventListener('input', applyVolume);
+
+  // Крутить мышкой или пальцем: вверх/вправо — громче, вниз/влево — тише
+  let drag = null;
+  volume.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY, v: volValue };
+    volume.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  volume.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const d = (drag.y - e.clientY) + (e.clientX - drag.x);
+    setVolume(drag.v + d * 0.6);
+  });
+  const endDrag = () => { drag = null; };
+  volume.addEventListener('pointerup', endDrag);
+  volume.addEventListener('pointercancel', endDrag);
+  // Колёсико мыши и клавиши-стрелки
+  volume.addEventListener('wheel', e => { e.preventDefault(); setVolume(volValue - e.deltaY * 0.05); }, { passive: false });
+  volume.addEventListener('keydown', e => {
+    const step = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 10, PageDown: -10 }[e.key];
+    if (step) { setVolume(volValue + step); e.preventDefault(); }
+    if (e.key === 'Home') { setVolume(0); e.preventDefault(); }
+    if (e.key === 'End') { setVolume(100); e.preventDefault(); }
+  });
 
   // ---- Кнопки на экране блокировки / наушниках ----
   if ('mediaSession' in navigator) {
