@@ -403,6 +403,14 @@
       box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
     }
 
+    .mech-btn.pause-btn::after {
+      width: 10px;
+      height: 12px;
+      border-radius: 0;
+      box-shadow: none;
+      background: linear-gradient(90deg, #c9c9cf 0 35%, transparent 35% 65%, #c9c9cf 65% 100%);
+    }
+
     .mech-btn.record-btn::after {
       background: radial-gradient(circle, #e63946 40%, #9b2226 100%);
     }
@@ -812,7 +820,7 @@
           <span>PLAY</span>
           <span>FF</span>
           <span>STOP</span>
-          <span>EJECT</span>
+          <span>PAUSE</span>
         </div>
         <div class="buttons-row">
           <button class="mech-btn record-btn" data-action="rec" aria-label="Record"></button>
@@ -820,7 +828,7 @@
           <button class="mech-btn" data-action="play" aria-label="Play / Pause"></button>
           <button class="mech-btn" data-action="ff" aria-label="Next track"></button>
           <button class="mech-btn" data-action="stop" aria-label="Stop"></button>
-          <button class="mech-btn" data-action="eject" aria-label="Eject"></button>
+          <button class="mech-btn pause-btn" data-action="pause" aria-label="Pause"></button>
         </div>
       </div>
 
@@ -959,7 +967,7 @@
     playLed.classList.toggle('active-play', playing);
     recLed.classList.toggle('active-rec', recording && playing);
     tracklist.classList.toggle('is-playing', playing);
-    setPressed(playing ? 'play' : null);
+    setPressed(playing ? 'play' : (audio.currentTime > 0 ? 'pause' : null));
     setSpin(playing);
   }
 
@@ -983,6 +991,8 @@
   }
 
   function play() {
+    ensureGain();
+    if (actx && actx.state !== 'running') actx.resume();
     const p = audio.play();
     if (p && p.catch) p.catch(() => updateUI());
   }
@@ -1000,7 +1010,12 @@
   function pressKey(action) {
     switch (action) {
       case 'play':
-        audio.paused ? play() : pause();
+        if (audio.paused) play();
+        break;
+      case 'pause':
+        // Пауза: останавливает на месте; повторное нажатие продолжает с того же места
+        if (audio.paused) { if (audio.currentTime > 0) play(); }
+        else pause();
         break;
       case 'ff':  skip(1);  break;
       case 'rew': skip(-1); break;
@@ -1008,12 +1023,6 @@
         pause();
         audio.currentTime = 0;
         recording = false;
-        updateUI();
-        break;
-      case 'eject':
-        pause();
-        recording = false;
-        audio.currentTime = 0;
         updateUI();
         break;
       case 'rec':
@@ -1051,9 +1060,27 @@
     seeking = false;
   });
 
-  audio.volume = volume.value / 100;
-  setFill(volume);
-  volume.addEventListener('input', () => { audio.volume = volume.value / 100; setFill(volume); });
+  // На iPhone/iPad браузер не даёт менять audio.volume, поэтому там
+  // громкость регулируется через Web Audio (усилитель GainNode)
+  const canSetVolume = (() => { const a = new Audio(); a.volume = 0.5; return a.volume === 0.5; })();
+  let actx = null, gainNode = null;
+  function ensureGain() {
+    if (canSetVolume || gainNode) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    actx = new Ctx();
+    gainNode = actx.createGain();
+    actx.createMediaElementSource(audio).connect(gainNode).connect(actx.destination);
+    applyVolume();
+  }
+  function applyVolume() {
+    const v = Math.pow(volume.value / 100, 2); // плавнее на слух
+    if (gainNode) gainNode.gain.value = v;
+    else audio.volume = v;
+    setFill(volume);
+  }
+  applyVolume();
+  volume.addEventListener('input', applyVolume);
 
   // ---- Кнопки на экране блокировки / наушниках ----
   if ('mediaSession' in navigator) {
