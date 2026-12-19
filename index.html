@@ -471,8 +471,26 @@
     }
 
     /* Ручка громкости, как на усилителе */
+    .meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .vu {
+      flex: 0 1 140px;
+      max-width: 140px;
+      margin-left: 6px;
+      filter: drop-shadow(0 7px 9px rgba(0,0,0,0.75)) drop-shadow(0 1px 1px rgba(0,0,0,0.9));
+    }
+    .vu-svg { display: block; width: 100%; height: auto; }
+    .vu-num { font-family: Arial, sans-serif; font-size: 7.5px; font-weight: 700; }
+    .vu-label { font-family: Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #2a2219; letter-spacing: 1px; }
+    .vu-sign { font-family: Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #2a2219; }
+    #vuGlowRect { transition: opacity 0.6s ease; }
+    .vu.on #vuGlowRect { opacity: 0.9; }
     .knob-row {
-      align-self: flex-end;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -914,6 +932,52 @@
           <input type="range" id="progress" min="0" max="1000" value="0" step="1" aria-label="Seek">
           <span class="time" id="timeTotal">0:00</span>
         </div>
+        <div class="meter-row">
+          <div class="vu" aria-hidden="true">
+            <svg viewBox="0 0 160 104" class="vu-svg">
+              <defs>
+                <linearGradient id="vuFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f6e7b4"/>
+                  <stop offset="1" stop-color="#e3c77f"/>
+                </linearGradient>
+                <radialGradient id="vuGlow" cx="0.5" cy="1" r="0.9">
+                  <stop offset="0" stop-color="#fff4c9" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#fff4c9" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="vuGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+                  <stop offset="0.4" stop-color="#fff" stop-opacity="0.05"/>
+                  <stop offset="0.41" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="vuBezel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3a3a40"/>
+                  <stop offset="0.5" stop-color="#1e1e22"/>
+                  <stop offset="1" stop-color="#0c0c0e"/>
+                </linearGradient>
+                <clipPath id="vuClip"><rect x="7" y="7" width="146" height="90" rx="4"/></clipPath>
+              </defs>
+              <rect x="1" y="1" width="158" height="102" rx="8" fill="url(#vuBezel)" stroke="#000" stroke-width="1"/>
+              <path d="M9 1.8 H151 A7.2 7.2 0 0 1 158.2 9" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="1"/>
+              <path d="M1.8 9 A7.2 7.2 0 0 1 9 1.8" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="1"/>
+              <rect x="5" y="5" width="150" height="94" rx="5" fill="#070708"/>
+              <g clip-path="url(#vuClip)">
+                <rect x="7" y="7" width="146" height="90" fill="url(#vuFace)"/>
+                <rect id="vuGlowRect" x="7" y="7" width="146" height="90" fill="url(#vuGlow)" opacity="0.25"/>
+                <path d="M102.3 34.5 A73 73 0 0 1 134.2 55.2" fill="none" stroke="#c8352b" stroke-width="5" opacity="0.85"/>
+                <path d="M28.0 57.2 A70 70 0 0 1 101.4 37.4" fill="none" stroke="#2a2219" stroke-width="1.2"/>
+                <path d="M101.4 37.4 A70 70 0 0 1 132.0 57.2" fill="none" stroke="#b3261e" stroke-width="1.2"/>
+                <g stroke-width="1.2" stroke-linecap="round"><line x1="28.0" y1="57.2" x2="22.0" y2="51.8" stroke="#2a2219"/><line x1="42.7" y1="44.8" x2="38.5" y2="38.0" stroke="#2a2219"/><line x1="53.1" y1="39.4" x2="50.0" y2="32.0" stroke="#2a2219"/><line x1="62.8" y1="36.1" x2="60.9" y2="28.4" stroke="#2a2219"/><line x1="75.7" y1="34.1" x2="75.2" y2="26.1" stroke="#2a2219"/><line x1="83.4" y1="34.1" x2="83.6" y2="29.1" stroke="#2a2219"/><line x1="92.0" y1="35.0" x2="92.9" y2="30.1" stroke="#2a2219"/><line x1="101.4" y1="37.4" x2="103.9" y2="29.7" stroke="#2a2219"/><line x1="111.5" y1="41.5" x2="113.8" y2="37.0" stroke="#b3261e"/><line x1="121.9" y1="47.9" x2="124.9" y2="43.9" stroke="#b3261e"/><line x1="132.0" y1="57.2" x2="138.0" y2="51.8" stroke="#b3261e"/></g>
+                <g class="vu-num" text-anchor="middle"><text x="16.8" y="47.1" fill="#2a2219">20</text><text x="34.7" y="32.1" fill="#2a2219">10</text><text x="47.3" y="25.6" fill="#2a2219">7</text><text x="59.2" y="21.6" fill="#2a2219">5</text><text x="74.8" y="19.2" fill="#2a2219">3</text><text x="106.0" y="23.1" fill="#2a2219">0</text><text x="143.2" y="47.1" fill="#b3261e">+3</text></g>
+                <text x="80" y="76" text-anchor="middle" class="vu-label">VU</text>
+                <text x="26" y="92" class="vu-sign">−</text>
+                <text x="128" y="92" class="vu-sign" fill="#b3261e">+</text>
+                <line id="vuNeedle" x1="80" y1="104" x2="80" y2="28" stroke="#141414" stroke-width="1.4" stroke-linecap="round" transform="rotate(-52 80 104)"/>
+                <ellipse cx="80" cy="106" rx="22" ry="12" fill="#1c1c1f"/>
+                <rect x="7" y="7" width="146" height="90" fill="url(#vuGlass)"/>
+              </g>
+              <rect x="7" y="7" width="146" height="90" rx="4" fill="none" stroke="#000" stroke-opacity="0.5" stroke-width="2"/>
+            </svg>
+          </div>
         <div class="knob-row">
           <div class="knob-dial">
             <svg class="knob-scale" viewBox="0 0 100 100" aria-hidden="true">
@@ -929,6 +993,7 @@
             </div>
           </div>
           <span class="knob-label">VOLUME</span>
+        </div>
         </div>
       </div>
 
@@ -1148,15 +1213,20 @@
 
   // На iPhone/iPad браузер не даёт менять audio.volume, поэтому там
   // громкость регулируется через Web Audio (усилитель GainNode)
-  const canSetVolume = (() => { const a = new Audio(); a.volume = 0.5; return a.volume === 0.5; })();
-  let actx = null, gainNode = null;
+  // Звук идёт через Web Audio: анализатор (для VU-метра) → усилитель (громкость).
+  // Так громкость работает и на iPhone, где audio.volume менять нельзя.
+  let actx = null, gainNode = null, analyser = null, vuBuf = null;
   function ensureGain() {
-    if (canSetVolume || gainNode) return;
+    if (actx) return;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     actx = new Ctx();
+    analyser = actx.createAnalyser();
+    analyser.fftSize = 1024;
+    vuBuf = new Float32Array(analyser.fftSize);
     gainNode = actx.createGain();
-    actx.createMediaElementSource(audio).connect(gainNode).connect(actx.destination);
+    actx.createMediaElementSource(audio).connect(analyser).connect(gainNode).connect(actx.destination);
+    audio.volume = 1;
     applyVolume();
   }
   // Ручка громкости: 0…100, поворот от −135° до +135°
@@ -1173,6 +1243,41 @@
     applyVolume();
   }
   applyVolume();
+
+  // ---- VU-метр: стрелка следует за уровнем музыки ----
+  const vuEl = document.querySelector('.vu');
+  const vuNeedle = document.getElementById('vuNeedle');
+  const VU_REST = -52, VU_MIN = -48, VU_MAX = 48;
+  let vuAngle = VU_REST, vuRunning = false;
+  function vuTarget() {
+    if (audio.paused) return VU_REST;
+    let rms = 0;
+    if (analyser) {
+      analyser.getFloatTimeDomainData(vuBuf);
+      for (let i = 0; i < vuBuf.length; i++) rms += vuBuf[i] * vuBuf[i];
+      rms = Math.sqrt(rms / vuBuf.length);
+    } else {
+      rms = 0.18 + Math.random() * 0.12; // запасной вариант без Web Audio
+    }
+    // шкала VU линейна по напряжению: −20 VU … +3 VU
+    const amp = rms * 3.2;
+    const t = (amp - 0.1) / (Math.pow(10, 3 / 20) - 0.1);
+    return Math.max(VU_REST, Math.min(VU_MAX + 4, VU_MIN + (VU_MAX - VU_MIN) * t));
+  }
+  function vuFrame() {
+    const target = vuTarget();
+    // баллистика стрелки: быстрее вверх, мягче вниз
+    vuAngle += (target - vuAngle) * (target > vuAngle ? 0.28 : 0.12);
+    vuNeedle.setAttribute('transform', 'rotate(' + vuAngle.toFixed(2) + ' 80 104)');
+    if (!audio.paused || Math.abs(vuAngle - VU_REST) > 0.2) requestAnimationFrame(vuFrame);
+    else vuRunning = false;
+  }
+  function vuStart() {
+    vuEl.classList.toggle('on', !audio.paused);
+    if (!vuRunning) { vuRunning = true; requestAnimationFrame(vuFrame); }
+  }
+  audio.addEventListener('play', vuStart);
+  audio.addEventListener('pause', vuStart);
 
   // Крутить мышкой или пальцем: вверх/вправо — громче, вниз/влево — тише
   let drag = null;
