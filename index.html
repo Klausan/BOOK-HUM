@@ -42,7 +42,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam&family=Lora:ital,wght@0,400;0,500;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -328,11 +328,12 @@
     }
     .cassette-svg { display: block; width: 100%; height: auto; }
     .cassette-handwriting {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-weight: 400;
-      font-size: 42px;
-      fill: #24408e; /* синяя шариковая ручка */
-      opacity: 0.9;
+      font-size: 36px;
+      fill: #1e3a9a; /* синяя шариковая ручка */
+      opacity: 0.92;
+      mix-blend-mode: multiply;
     }
     .cassette-logo {
       font-family: Arial, Helvetica, sans-serif;
@@ -722,6 +723,14 @@
             <pattern id="redBars" width="6" height="20" patternUnits="userSpaceOnUse">
               <rect width="3" height="20" fill="#d9372b" opacity="0.85"/>
             </pattern>
+            <!-- Эффект шариковой ручки: неровный нажим и лёгкая дрожь линии -->
+            <filter id="ballpoint" x="-5%" y="-30%" width="110%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+              <feTurbulence type="fractalNoise" baseFrequency="0.05 0.35" numOctaves="2" seed="11" result="ink"/>
+              <feColorMatrix in="ink" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.45" result="inkA"/>
+              <feComposite in="d" in2="inkA" operator="in"/>
+            </filter>
             <clipPath id="openings">
               <rect x="146" y="134" width="82" height="100" rx="6"/>
               <rect x="246" y="134" width="148" height="100" rx="4"/>
@@ -739,7 +748,7 @@
           <g transform="rotate(-0.6 320 64)">
             <rect x="62" y="38" width="516" height="50" rx="2" fill="url(#paper)"/>
             <line x1="72" y1="78" x2="568" y2="78" stroke="#7aa0c8" stroke-opacity="0.35" stroke-width="1"/>
-            <text x="84" y="75" class="cassette-handwriting" transform="rotate(-1.5 84 75)">Big Mage</text>
+            <text x="320" y="75" text-anchor="middle" class="cassette-handwriting" transform="rotate(-1.2 320 75)" filter="url(#ballpoint)">BIG MAGE</text>
           </g>
 
           <!-- Серебристая полоса -->
