@@ -320,164 +320,43 @@
     .led.active-rec { background-color: var(--led-on); box-shadow: 0 0 6px var(--led-on); }
     .led.active-play { background-color: var(--led-play); box-shadow: 0 0 6px var(--led-play); }
 
-    /* Кассета */
+    /* Кассета (по мотивам Maxell UR 90) */
     .cassette {
-      width: 280px;
-      max-width: 75vw;
-      height: 180px;
-      background: rgba(22, 22, 26, 0.95);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      position: relative;
-      padding: 10px;
-      overflow: hidden;
-      box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+      width: 300px;
+      max-width: 80vw;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.7));
     }
-
-    .screw {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      background: #111;
-      border-radius: 50%;
-      border: 1px solid #333;
-    }
-    .screw-tl { top: 6px; left: 6px; }
-    .screw-tr { top: 6px; right: 6px; }
-    .screw-bl { bottom: 6px; left: 6px; }
-    .screw-br { bottom: 6px; right: 6px; }
-
-    .label-strip {
-      background: #f4eedd;
-      width: 86%;
-      height: 30px;
-      margin: 6px auto 0 auto;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      padding: 0 10px;
-      box-shadow: inset 0 0 3px rgba(0,0,0,0.1);
-    }
-
-    .handwritten-text {
-      font-family: 'Caveat', cursive, sans-serif;
-      color: #1a365d;
-      font-size: 21px;
+    .cassette-svg { display: block; width: 100%; height: auto; }
+    .cassette-handwriting {
+      font-family: 'Caveat', cursive;
       font-weight: 600;
-      letter-spacing: 0.5px;
-      line-height: 1;
-      transform: rotate(-1.2deg);
-      opacity: 0.92;
+      font-size: 38px;
+      fill: #1a3a6b;
     }
-
-    .cassette-body {
-      position: relative;
-      height: 85px;
-      margin-top: 6px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .cassette-logo {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 27px;
+      letter-spacing: -0.5px;
+      fill: #1a1a1a;
     }
-
-    .side-a {
-      position: absolute;
-      left: 14px;
-      top: 15px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid #00875a;
-      color: #00875a;
-      font-weight: bold;
-      font-size: 9px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .cassette-logo-sm {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      fill: #d6d6d6;
+      opacity: 0.75;
     }
-
-    .ur90-text {
-      position: absolute;
-      top: 4px;
-      color: #00875a;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .tape-roll {
-      position: absolute;
-      width: 70px;
-      height: 70px;
-      background: #2a180f;
-      border-radius: 50%;
-      left: 45px;
-      top: 4px;
-    }
-
-    .spool-container {
-      position: absolute;
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      padding: 0 35px;
-      z-index: 2;
-    }
-
-    .spool {
-      width: 36px;
-      height: 36px;
-      background: #ffffff;
-      border-radius: 50%;
-      border: 2px solid #ccc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .spool-inner {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px dashed #222;
-    }
-
-    .spin {
-      animation: rotate-spool 2s linear infinite;
-    }
-
-    @keyframes rotate-spool {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .brand-logo-center {
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: -1px;
-      opacity: 0.85;
-    }
-
-    .cassette-bottom-trap {
-      position: absolute;
-      bottom: 0;
-      left: 15%;
-      width: 70%;
-      height: 32px;
-      background: rgba(10, 10, 12, 0.7);
-      border-top: 1px solid rgba(255,255,255,0.08);
-      clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
-    }
+    .cassette-ur { font-family: Arial, sans-serif; font-weight: 700; font-size: 21px; fill: #f2f2f2; }
+    .cassette-90 { font-family: Arial, sans-serif; font-weight: 700; font-size: 27px; fill: #3d9ad9; }
+    .cassette-small { font-family: Arial, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; }
+    .cassette-side { font-family: Arial, sans-serif; font-weight: 700; font-size: 26px; fill: #26262a; }
+    .reel-hub { transform-box: fill-box; transform-origin: center; }
 
     /* Клавиши магнитофона */
     .tape-deck-panel {
-      width: 280px;
-      max-width: 75vw;
+      width: 300px;
+      max-width: 80vw;
       background: linear-gradient(180deg, #2a2a30 0%, #1c1c20 100%);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 8px;
@@ -536,8 +415,8 @@
 
     /* Прогресс, время и громкость */
     .deck-status {
-      width: 280px;
-      max-width: 75vw;
+      width: 300px;
+      max-width: 80vw;
       margin-top: 14px;
       display: flex;
       flex-direction: column;
@@ -586,8 +465,8 @@
     /* Список песен */
     .tracklist {
       list-style: none;
-      width: 280px;
-      max-width: 75vw;
+      width: 300px;
+      max-width: 80vw;
       margin-top: 16px;
       border-top: 1px solid rgba(255,255,255,0.06);
       padding-top: 8px;
@@ -799,29 +678,132 @@
       </div>
 
       <div class="cassette" aria-hidden="true">
-        <div class="screw screw-tl"></div>
-        <div class="screw screw-tr"></div>
-        <div class="screw screw-bl"></div>
-        <div class="screw screw-br"></div>
+        <svg class="cassette-svg" viewBox="0 0 640 412" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Рельефная насечка корпуса -->
+            <pattern id="knurl" width="7" height="7" patternUnits="userSpaceOnUse">
+              <rect width="7" height="7" fill="#0e0e0f"/>
+              <rect x="0.8" y="0.8" width="5" height="5" rx="0.8" fill="#1b1b1d"/>
+              <rect x="0.8" y="0.8" width="5" height="1" fill="#26262a"/>
+            </pattern>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.10"/>
+              <stop offset="0.45" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0.25"/>
+            </linearGradient>
+            <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9d9d7"/>
+              <stop offset="0.5" stop-color="#bdbdbb"/>
+              <stop offset="1" stop-color="#a6a6a4"/>
+            </linearGradient>
+            <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3eddc"/>
+              <stop offset="1" stop-color="#e4dcc6"/>
+            </linearGradient>
+            <radialGradient id="tapePack" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0.5" stop-color="#4b2a1a"/>
+              <stop offset="0.92" stop-color="#6e4129"/>
+              <stop offset="1" stop-color="#3a2014"/>
+            </radialGradient>
+            <linearGradient id="smoke" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a524d" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="#120f0e" stop-opacity="0.45"/>
+            </linearGradient>
+            <!-- Нижний штрих-код из красных линий -->
+            <pattern id="redBars" width="6" height="20" patternUnits="userSpaceOnUse">
+              <rect width="3" height="20" fill="#d9372b" opacity="0.85"/>
+            </pattern>
+            <clipPath id="openings">
+              <rect x="146" y="134" width="82" height="100" rx="6"/>
+              <rect x="246" y="134" width="148" height="100" rx="4"/>
+              <rect x="412" y="134" width="82" height="100" rx="6"/>
+            </clipPath>
+          </defs>
 
-        <div class="label-strip">
-          <span class="handwritten-text" id="track-title">Invisible Suit</span>
-        </div>
+          <!-- Корпус -->
+          <rect x="1" y="1" width="638" height="410" rx="20" fill="url(#knurl)"/>
+          <rect x="1" y="1" width="638" height="410" rx="20" fill="none" stroke="#2c2c30" stroke-width="2"/>
+          <rect x="22" y="22" width="596" height="282" rx="8" fill="none" stroke="#000" stroke-opacity="0.6" stroke-width="2"/>
+          <rect x="23" y="23" width="596" height="282" rx="8" fill="none" stroke="#fff" stroke-opacity="0.05" stroke-width="1"/>
 
-        <div class="cassette-body">
-          <div class="side-a">A</div>
-          <div class="ur90-text">UR 90</div>
-          <div class="tape-roll"></div>
+          <!-- Бумажная наклейка -->
+          <g transform="rotate(-0.6 320 64)">
+            <rect x="62" y="38" width="516" height="50" rx="2" fill="url(#paper)"/>
+            <line x1="72" y1="78" x2="568" y2="78" stroke="#7aa0c8" stroke-opacity="0.35" stroke-width="1"/>
+            <text id="track-title" x="80" y="73" class="cassette-handwriting">Invisible Suit</text>
+          </g>
 
-          <div class="spool-container">
-            <div class="spool" id="spool1"><div class="spool-inner"></div></div>
-            <div class="spool" id="spool2"><div class="spool-inner"></div></div>
-          </div>
+          <!-- Серебристая полоса -->
+          <rect x="32" y="106" width="576" height="186" rx="3" fill="url(#silver)"/>
+          <rect x="32" y="110" width="576" height="5" fill="#d9372b"/>
+          <rect x="32" y="252" width="576" height="16" fill="#d9372b"/>
+          <text x="320" y="264" text-anchor="middle" class="cassette-small" fill="#f7c9c2">POSITION · NORMAL</text>
+          <rect x="62" y="272" width="516" height="16" fill="url(#redBars)"/>
+          <rect x="62" y="272" width="516" height="16" fill="url(#silver)" opacity="0.35"/>
 
-          <div class="brand-logo-center">maxell</div>
-        </div>
+          <text x="86" y="198" text-anchor="middle" class="cassette-logo">maxell</text>
+          <rect x="533" y="162" width="44" height="26" fill="#111"/>
+          <text x="555" y="183" text-anchor="middle" class="cassette-ur">UR</text>
+          <text x="555" y="214" text-anchor="middle" class="cassette-90">90</text>
 
-        <div class="cassette-bottom-trap"></div>
+          <!-- Окно -->
+          <rect x="132" y="122" width="376" height="124" rx="8" fill="#0b0b0c"/>
+          <g clip-path="url(#openings)">
+            <rect x="132" y="122" width="376" height="124" fill="#1d1a19"/>
+            <circle id="reelL" cx="187" cy="184" r="92" fill="url(#tapePack)"/>
+            <circle id="reelR" cx="453" cy="184" r="38" fill="url(#tapePack)"/>
+            <!-- Катушки -->
+            <g id="spool1" class="reel-hub">
+              <circle cx="187" cy="184" r="27" fill="#ecebe8"/>
+              <circle cx="187" cy="184" r="27" fill="none" stroke="#9d9d9b" stroke-width="2"/>
+              <circle cx="187" cy="184" r="13" fill="#2a2a2c"/>
+              <g fill="#ecebe8">
+                <rect x="184" y="169" width="6" height="7"/>
+                <rect x="184" y="192" width="6" height="7"/>
+                <rect x="172" y="181" width="7" height="6"/>
+                <rect x="195" y="181" width="7" height="6"/>
+              </g>
+            </g>
+            <g id="spool2" class="reel-hub">
+              <circle cx="453" cy="184" r="27" fill="#ecebe8"/>
+              <circle cx="453" cy="184" r="27" fill="none" stroke="#9d9d9b" stroke-width="2"/>
+              <circle cx="453" cy="184" r="13" fill="#2a2a2c"/>
+              <g fill="#ecebe8">
+                <rect x="450" y="169" width="6" height="7"/>
+                <rect x="450" y="192" width="6" height="7"/>
+                <rect x="438" y="181" width="7" height="6"/>
+                <rect x="461" y="181" width="7" height="6"/>
+              </g>
+            </g>
+            <rect x="132" y="122" width="376" height="124" fill="url(#smoke)"/>
+            <!-- Шкала в центральном окошке -->
+            <g stroke="#e8e8e8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+              <line x1="268" y1="176" x2="268" y2="192"/>
+              <line x1="288" y1="176" x2="288" y2="192"/>
+              <line x1="308" y1="176" x2="308" y2="192"/>
+              <line x1="328" y1="176" x2="328" y2="192"/>
+              <line x1="348" y1="176" x2="348" y2="192"/>
+              <line x1="368" y1="176" x2="368" y2="192"/>
+            </g>
+            <text x="320" y="226" text-anchor="middle" class="cassette-logo-sm">maxell</text>
+          </g>
+
+          <!-- Нижняя трапеция -->
+          <path d="M126 312 H514 L548 411 H92 Z" fill="url(#knurl)" stroke="#2c2c30" stroke-width="2"/>
+          <path d="M126 312 H514" stroke="#000" stroke-opacity="0.7" stroke-width="3"/>
+          <circle cx="166" cy="382" r="11" fill="#050505"/>
+          <rect x="222" y="372" width="18" height="18" rx="5" fill="#050505"/>
+          <rect x="400" y="372" width="18" height="18" rx="5" fill="#050505"/>
+          <circle cx="474" cy="382" r="11" fill="#050505"/>
+
+          <!-- Стороны -->
+          <rect x="36" y="318" width="42" height="44" rx="3" fill="none" stroke="#2c2c30" stroke-width="2"/>
+          <text x="57" y="350" text-anchor="middle" class="cassette-side">A</text>
+          <rect x="562" y="318" width="42" height="44" rx="3" fill="none" stroke="#2c2c30" stroke-width="2"/>
+          <path d="M574 328 L594 340 L574 352 Z" fill="#232326"/>
+
+          <rect x="1" y="1" width="638" height="410" rx="20" fill="url(#sheen)" pointer-events="none"/>
+        </svg>
       </div>
 
       <div class="tape-deck-panel">
@@ -906,6 +888,13 @@
   const progress = $('progress'), volume = $('volume');
   const timeCurrent = $('timeCurrent'), timeTotal = $('timeTotal');
   const tracklist = $('tracklist');
+  const reelL = $('reelL'), reelR = $('reelR');
+  // Лента перематывается с левой катушки на правую по ходу песни
+  function setReels(p) {
+    const min = 38, max = 92;
+    reelL.setAttribute('r', (max - (max - min) * p).toFixed(1));
+    reelR.setAttribute('r', (min + (max - min) * p).toFixed(1));
+  }
   const buttons = document.querySelectorAll('.mech-btn');
   const btn = action => document.querySelector('.mech-btn[data-action="' + action + '"]');
 
@@ -969,6 +958,7 @@
     titleDisplay.textContent = tracks[current].title;
     trackButtons.forEach((b, k) => b.setAttribute('aria-current', k === current ? 'true' : 'false'));
     progress.value = 0; setFill(progress);
+    setReels(0);
     timeCurrent.textContent = '0:00';
     timeTotal.textContent = '0:00';
     if ('mediaSession' in navigator) {
@@ -1037,6 +1027,7 @@
   audio.addEventListener('timeupdate', () => {
     if (seeking || !audio.duration) return;
     progress.value = audio.currentTime / audio.duration * 1000;
+    setReels(audio.currentTime / audio.duration);
     setFill(progress);
     timeCurrent.textContent = fmt(audio.currentTime);
   });
