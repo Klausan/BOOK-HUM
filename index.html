@@ -249,16 +249,25 @@
     /* Заголовок к аудио-кассете */
     .audio-section-title {
       text-align: center;
-      margin-top: 25px;
-      margin-bottom: -20px;
+      margin-top: 10px;
+      margin-bottom: -15px;
+      scroll-margin-top: 30px;
+    }
+    .audio-section-title p {
+      margin-top: 12px;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-muted);
     }
 
     .audio-section-title h2 {
       font-family: 'Syne', sans-serif;
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #666;
+      color: #e4e4e7;
     }
 
     /* Компактный ретро-магнитофон */
@@ -781,13 +790,25 @@
 
       <div class="buy-actions">
         <a href="#order" class="btn-primary">Order Book</a>
-        <a href="#synopsis" class="btn-secondary">Read Synopsis</a>
+        <a href="#tape" class="btn-secondary">Listen to the Tape</a>
       </div>
     </div>
 
-    <!-- Заголовок к кассете -->
-    <div class="audio-section-title">
-      <h2 >Listen to the Demo Cassette (Story Artifact)</h2>
+    <!-- Аннотация -->
+    <article class="synopsis" id="synopsis">
+      <h2>About the Book</h2>
+      <p>A regular California town where the weather is always a little too perfect and everybody’s living their best life. Or doing a good job of pretending. Almost every house here has a pool. Like they sell you a small piece of California sky along with the mortgage.</p>
+      <p>Santa Sirena, California. Twenty minutes from the offices where the future gets made.</p>
+      <p>Miles Keller is sixteen. If he stopped showing up to school for a week, two people would notice: the front office, so they could call his parents, and Bob. Paige stands outside Building Two every morning, and he has been planning to walk up to her for three years. Nights, he and Bob play in the garage. They put their first song online and got five views. Three of them their own.</p>
+      <p>Miles is good with code. He spends the whole summer working out why the brain asks for one song again and deletes another like a mistake. He writes a program called <strong>HUM</strong>.</p>
+      <p>A month later the whole school gym is singing the BIG MAGE chorus. Paige learns his name before the rest of the country does. A year later there’s a label deal and a national tour. People sing every word and can’t remember the first time they heard it.</p>
+      <p>Bob said it sounded like cheating. All Miles heard was that it worked.</p>
+    </article>
+
+    <!-- Переход от истории к музыке -->
+    <div class="audio-section-title" id="tape">
+      <h2>Big Mage — Demo Tape</h2>
+      <p>Every song on this tape is written in the novel.<br>Hear for yourself.</p>
     </div>
 
     <!-- Интерактивный кассетник -->
@@ -1032,16 +1053,6 @@
       <ol class="tracklist" id="tracklist" aria-label="Tracks"></ol>
     </section>
 
-    <!-- Аннотация -->
-    <article class="synopsis" id="synopsis">
-      <h2>About the Book</h2>
-      <p>A regular California town where the weather is always a little too perfect and everybody’s living their best life. Or doing a good job of pretending. Almost every house here has a pool. Like they sell you a small piece of California sky along with the mortgage.</p>
-      <p>Santa Sirena, California. Twenty minutes from the offices where the future gets made.</p>
-      <p>Miles Keller is sixteen. If he stopped showing up to school for a week, two people would notice: the front office, so they could call his parents, and Bob. Paige stands outside Building Two every morning, and he has been planning to walk up to her for three years. Nights, he and Bob play in the garage. They put their first song online and got five views. Three of them their own.</p>
-      <p>Miles is good with code. He spends the whole summer working out why the brain asks for one song again and deletes another like a mistake. He writes a program called <strong>HUM</strong>.</p>
-      <p>A month later the whole school gym is singing the BIG MAGE chorus. Paige learns his name before the rest of the country does. A year later there’s a label deal and a national tour. People sing every word and can’t remember the first time they heard it.</p>
-      <p>Bob said it sounded like cheating. All Miles heard was that it worked.</p>
-    </article>
 
     <!-- Где купить -->
     <section class="order" id="order">
