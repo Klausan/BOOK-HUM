@@ -112,6 +112,7 @@
       padding: 6px 16px;
       border-radius: 20px;
       border: 1px solid rgba(255, 159, 69, 0.2);
+      white-space: nowrap;
     }
 
     /* ПРЯМАЯ КНИГА С НАРАБОТАННОЙ ФОТО-ТЕНЬЮ */
@@ -792,9 +793,14 @@
     @media (max-width: 480px) {
       body { padding: 40px 16px 70px; }
       .synopsis { font-size: 17px; }
+      .book-badge { font-size: 10px; letter-spacing: 2px; padding: 6px 12px; }
       .book-meta-pills { gap: 8px; letter-spacing: 0.5px; }
       .book-meta-pills span { padding: 6px 10px; }
       .btn-primary, .btn-secondary { padding: 13px 24px; }
+    }
+
+    @media (max-width: 360px) {
+      .book-badge { font-size: 9px; letter-spacing: 1.5px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -810,7 +816,7 @@
     <h1 class="visually-hidden">HUM — a novel by Anton Hatter</h1>
 
     <!-- Бейдж над книгой -->
-    <div class="book-badge">A New Novel</div>
+    <div class="book-badge">A Novel with a Soundtrack</div>
 
     <!-- ПРЯМАЯ КНИГА -->
     <div class="book-wrapper">
